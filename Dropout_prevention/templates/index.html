@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduSense — Student Risk Intelligence Platform</title>
+  <meta name="description" content="AI-powered student dropout risk assessment using academic and psychological feature analysis." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <!-- ── Grid lines (decorative) ───────────────────────────────────────────── -->
+  <div class="grid-overlay" aria-hidden="true"></div>
+  <div class="glow-top"    aria-hidden="true"></div>
+  <div class="glow-bottom" aria-hidden="true"></div>
+
+  <div class="root-layout">
+
+    <!-- ════════════════════════════════════════════════
+         LEFT RAIL — Brand + Form
+    ═════════════════════════════════════════════════ -->
+    <aside class="left-rail">
+
+      <!-- Wordmark -->
+      <div class="wordmark">
+        <span class="wm-dot"></span>
+        <span class="wm-text">EduSense</span>
+        <span class="wm-tag">ML · v2.0</span>
+      </div>
+
+      <!-- Hero copy -->
+      <div class="hero-copy">
+        <p class="hero-eyebrow">Academic Risk Intelligence</p>
+        <h1 class="hero-title">Student<br/>Risk<br/><em>Analysis</em></h1>
+        <p class="hero-sub">
+          Input academic and psychosocial indicators to generate
+          a machine-learning risk score with prioritized
+          institutional intervention pathways.
+        </p>
+      </div>
+
+      <!-- Model chip -->
+      <div class="model-chip">
+        <span class="chip-pulse"></span>
+        Random Forest &nbsp;·&nbsp; 79.9% accuracy &nbsp;·&nbsp; 6 features
+      </div>
+
+    </aside>
+
+    <!-- ════════════════════════════════════════════════
+         MAIN PANEL — Form + Results
+    ═════════════════════════════════════════════════ -->
+    <main class="main-panel" id="main-panel">
+
+      <!-- ── Top bar ───────────────────────────────────────────────────────── -->
+      <div class="top-bar">
+        <span class="top-bar-label">Risk Assessment Form</span>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <span class="top-bar-count" id="progress-count">0 / 6</span>
+      </div>
+
+      <!-- ── Input form ─────────────────────────────────────────────────────── -->
+      <form id="predict-form" novalidate autocomplete="off">
+
+        <!-- Section A: Academic -->
+        <div class="section-label">
+          <span class="section-num">A</span>
+          <span>Academic Indicators</span>
+        </div>
+
+        <div class="field-row">
+
+          <div class="field" id="f-attendance">
+            <label for="attendance">Attendance Rate</label>
+            <div class="input-shell">
+              <input type="number" id="attendance" name="attendance"
+                     min="0" max="100" step="0.1" placeholder="0 – 100" required />
+              <span class="unit">%</span>
+            </div>
+            <div class="field-meta">
+              <span class="bench">Benchmark ≥ 85%</span>
+              <span class="err-msg">Enter a value between 0 – 100</span>
+            </div>
+          </div>
+
+          <div class="field" id="f-gpa">
+            <label for="gpa">CGPA</label>
+            <div class="input-shell">
+              <input type="number" id="gpa" name="gpa"
+                     min="0" max="10" step="0.01" placeholder="0.00 – 10.00" required />
+              <span class="unit">/ 10</span>
+            </div>
+            <div class="field-meta">
+              <span class="bench">Benchmark ≥ 6.5</span>
+              <span class="err-msg">Enter a value between 0 – 10</span>
+            </div>
+          </div>
+
+          <div class="field" id="f-study">
+            <label for="study_hours">Daily Study Hours</label>
+            <div class="input-shell">
+              <input type="number" id="study_hours" name="study_hours"
+                     min="0" max="24" step="0.5" placeholder="0 – 24" required />
+              <span class="unit">hrs</span>
+            </div>
+            <div class="field-meta">
+              <span class="bench">Benchmark ≥ 4 hrs</span>
+              <span class="err-msg">Enter hours between 0 – 24</span>
+            </div>
+          </div>
+
+        </div><!-- /.field-row -->
+
+        <!-- Section B: Psychological -->
+        <div class="section-label" style="margin-top:2.5rem">
+          <span class="section-num">B</span>
+          <span>Psychological Indicators</span>
+        </div>
+
+        <div class="field-row">
+
+          <div class="field" id="f-stress">
+            <label for="stress_level">Stress Index</label>
+            <div class="input-shell">
+              <input type="number" id="stress_level" name="stress_level"
+                     min="0" max="10" step="0.1" placeholder="0 – 10" required />
+              <span class="unit">/ 10</span>
+            </div>
+            <div class="field-meta">
+              <span class="bench">Healthy ≤ 4</span>
+              <span class="err-msg">Enter a value between 0 – 10</span>
+            </div>
+          </div>
+
+          <div class="field" id="f-sleep">
+            <label for="sleep_hours">Sleep per Night</label>
+            <div class="input-shell">
+              <input type="number" id="sleep_hours" name="sleep_hours"
+                     min="0" max="24" step="0.5" placeholder="0 – 24" required />
+              <span class="unit">hrs</span>
+            </div>
+            <div class="field-meta">
+              <span class="bench">Optimal 7 – 9 hrs</span>
+              <span class="err-msg">Enter hours between 0 – 24</span>
+            </div>
+          </div>
+
+          <div class="field" id="f-motivation">
+            <label for="motivation_level">Motivation Level</label>
+            <div class="input-shell select-shell">
+              <select id="motivation_level" name="motivation_level" required>
+                <option value="" disabled selected>Select</option>
+                <option value="Low">Low</option>
+                <option value="Medium">Medium</option>
+                <option value="High">High</option>
+              </select>
+              <svg class="sel-caret" viewBox="0 0 12 8" fill="none">
+                <path d="M1 1l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="field-meta">
+              <span class="bench">Target: High</span>
+              <span class="err-msg">Please select a level</span>
+            </div>
+          </div>
+
+        </div><!-- /.field-row -->
+
+        <!-- Submit -->
+        <div class="submit-zone">
+          <button type="submit" id="submit-btn" class="btn-run">
+            <span class="btn-label">Run Assessment</span>
+            <span class="btn-arrow">
+              <svg viewBox="0 0 20 20" fill="none">
+                <path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span class="btn-spinner" aria-hidden="true"></span>
+          </button>
+          <button type="button" id="clear-btn" class="btn-clear">Clear</button>
+        </div>
+
+      </form>
+
+      <!-- ════════════════════════════════════════════════
+           RESULTS SECTION (hidden until prediction)
+      ═════════════════════════════════════════════════ -->
+      <section id="results-section" class="results-section hidden" aria-live="polite">
+
+        <!-- ── Score Hero ─────────────────────────────────────────────────── -->
+        <div class="score-hero" id="score-hero">
+          <div class="score-left">
+            <p class="score-eyebrow">Dropout Risk Score</p>
+            <div class="score-number-wrap">
+              <span class="score-number" id="score-number">0</span>
+              <span class="score-symbol">%</span>
+            </div>
+            <div class="risk-badge" id="risk-badge">—</div>
+            <p class="risk-descriptor" id="risk-descriptor"></p>
+          </div>
+
+          <div class="score-right">
+            <!-- SVG Gauge -->
+            <svg class="gauge-svg" id="gauge-svg" viewBox="0 0 200 120" aria-hidden="true">
+              <!-- Track arc -->
+              <path class="gauge-track"
+                d="M 20 100 A 80 80 0 0 1 180 100"
+                fill="none" stroke-width="12" stroke-linecap="round"/>
+              <!-- Fill arc -->
+              <path class="gauge-fill" id="gauge-fill"
+                d="M 20 100 A 80 80 0 0 1 180 100"
+                fill="none" stroke-width="12" stroke-linecap="round"
+                stroke-dasharray="251.2" stroke-dashoffset="251.2"/>
+              <!-- Needle -->
+              <line class="gauge-needle" id="gauge-needle"
+                x1="100" y1="100" x2="100" y2="28"
+                stroke-width="2.5" stroke-linecap="round"
+                transform="rotate(-90 100 100)"/>
+              <circle cx="100" cy="100" r="5" class="gauge-hub"/>
+              <!-- Labels -->
+              <text x="16"  y="116" class="gauge-lbl">0</text>
+              <text x="93"  y="18"  class="gauge-lbl">50</text>
+              <text x="175" y="116" class="gauge-lbl">100</text>
+            </svg>
+
+            <!-- Flag summary -->
+            <div class="flag-summary">
+              <div class="flag-item" id="flag-critical">
+                <span class="flag-num" id="n-critical">0</span>
+                <span class="flag-lbl">Critical</span>
+              </div>
+              <div class="flag-item" id="flag-warn">
+                <span class="flag-num" id="n-warn">0</span>
+                <span class="flag-lbl">Warning</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── Metric Cards ───────────────────────────────────────────────── -->
+        <div class="metrics-header">
+          <h2 class="metrics-title">Feature Analysis</h2>
+          <p class="metrics-sub">Per-indicator breakdown with benchmark comparisons</p>
+        </div>
+        <div class="metrics-grid" id="metrics-grid">
+          <!-- injected by JS -->
+        </div>
+
+        <!-- ── Intervention Panel ─────────────────────────────────────────── -->
+        <div class="interventions-header">
+          <h2 class="int-title">Recommended Interventions</h2>
+          <p class="int-sub">Prioritised actions based on detected risk factors</p>
+        </div>
+        <div class="interventions-grid" id="interventions-grid">
+          <!-- injected by JS -->
+        </div>
+
+        <!-- ── Actions ────────────────────────────────────────────────────── -->
+        <div class="result-actions">
+          <button class="btn-reassess" id="btn-reassess">
+            Assess Another Student
+          </button>
+          <button class="btn-print" onclick="window.print()">
+            Export Report
+          </button>
+        </div>
+
+      </section>
+
+    </main><!-- /.main-panel -->
+
+  </div><!-- /.root-layout -->
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
